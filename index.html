@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MECHA CHAMELEON GOD — Menu</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#070a08;
+    --panel:#0d1310;
+    --panel-line:#1c2820;
+    --scale-a:#39d98a;
+    --scale-b:#7c5cff;
+    --scale-c:#ff8a3d;
+    --text:#dff3e8;
+    --text-dim:#7d9c8c;
+    --warn:#ff5c5c;
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;}
+  body{
+    background:var(--ink);
+    color:var(--text);
+    font-family:'JetBrains Mono', monospace;
+    overflow-x:hidden;
+    position:relative;
+  }
+
+  /* ambient chameleon-scale texture */
+  .scales{
+    position:fixed; inset:0; z-index:0; opacity:.35; pointer-events:none;
+    background-image:
+      radial-gradient(circle at 20% 30%, rgba(57,217,138,.10), transparent 40%),
+      radial-gradient(circle at 80% 70%, rgba(124,92,255,.10), transparent 40%),
+      radial-gradient(circle at 50% 90%, rgba(255,138,61,.08), transparent 45%);
+    animation: drift 18s ease-in-out infinite alternate;
+  }
+  @keyframes drift{
+    0%{ filter:hue-rotate(0deg); }
+    100%{ filter:hue-rotate(45deg); }
+  }
+  .scanlines{
+    position:fixed; inset:0; z-index:1; pointer-events:none; opacity:.05;
+    background:repeating-linear-gradient(to bottom, #fff 0px, #fff 1px, transparent 2px, transparent 4px);
+  }
+
+  a{color:inherit;}
+
+  /* ---------- NAV ---------- */
+  nav{
+    position:sticky; top:0; z-index:20;
+    display:flex; align-items:center; justify-content:space-between;
+    padding:16px 40px;
+    background:rgba(7,10,8,.75);
+    backdrop-filter:blur(8px);
+    border-bottom:1px solid var(--panel-line);
+  }
+  .brand{
+    font-family:'Orbitron',sans-serif;
+    font-weight:900;
+    font-size:16px;
+    letter-spacing:.14em;
+    display:flex; align-items:center; gap:10px;
+  }
+  .brand .dot{
+    width:9px;height:9px;border-radius:50%;
+    background:var(--scale-a);
+    box-shadow:0 0 10px var(--scale-a);
+    animation:pulse 1.8s ease-in-out infinite;
+  }
+  @keyframes pulse{0%,100%{opacity:1;}50%{opacity:.35;}}
+  nav .status{
+    font-size:11px; color:var(--text-dim); letter-spacing:.08em;
+  }
+
+  /* ---------- HERO ---------- */
+  header.hero{
+    position:relative; z-index:2;
+    padding:110px 40px 90px;
+    display:grid; grid-template-columns:1.1fr .9fr; gap:50px;
+    align-items:center;
+    max-width:1240px; margin:0 auto;
+  }
+  .eyebrow{
+    font-size:11px; letter-spacing:.32em; color:var(--scale-a);
+    text-transform:uppercase; margin-bottom:18px;
+    display:flex; align-items:center; gap:10px;
+  }
+  .eyebrow::before{content:''; width:26px; height:1px; background:var(--scale-a);}
+  h1.title{
+    font-family:'Orbitron',sans-serif;
+    font-weight:900;
+    font-size:clamp(38px,5.4vw,74px);
+    line-height:1.02;
+    margin:0 0 22px;
+    letter-spacing:.01em;
+    background:linear-gradient(100deg,var(--scale-a),var(--scale-b) 45%,var(--scale-c) 80%);
+    -webkit-background-clip:text; background-clip:text; color:transparent;
+    background-size:220% 220%;
+    animation:shimmer 7s ease-in-out infinite;
+  }
+  @keyframes shimmer{
+    0%{background-position:0% 50%;}
+    50%{background-position:100% 50%;}
+    100%{background-position:0% 50%;}
+  }
+  .sub{
+    color:var(--text-dim);
+    font-size:15px;
+    line-height:1.7;
+    max-width:520px;
+    margin-bottom:34px;
+  }
+  .sub b{color:var(--text);font-weight:600;}
+  .hero-cta{display:flex; gap:14px; flex-wrap:wrap; align-items:center;}
+  .btn-primary{
+    font-family:'Orbitron',sans-serif;
+    font-weight:700; font-size:13px; letter-spacing:.08em;
+    padding:15px 26px;
+    background:var(--scale-a);
+    color:#04120a;
+    border:none; border-radius:3px;
+    cursor:pointer;
+    text-transform:uppercase;
+    box-shadow:0 0 0 1px rgba(57,217,138,.4), 0 12px 30px -10px rgba(57,217,138,.6);
+    transition:transform .15s ease, box-shadow .15s ease;
+  }
+  .btn-primary:hover{transform:translateY(-2px); box-shadow:0 0 0 1px rgba(57,217,138,.6), 0 16px 34px -8px rgba(57,217,138,.75);}
+  .btn-ghost{
+    font-size:12px; letter-spacing:.06em; color:var(--text-dim);
+    padding:15px 4px; background:none; border:none; cursor:default;
+  }
+  .meta-row{display:flex; gap:22px; margin-top:34px; flex-wrap:wrap;}
+  .meta-row div{font-size:11px; color:var(--text-dim); letter-spacing:.05em;}
+  .meta-row b{display:block; font-family:'Orbitron',sans-serif; font-size:18px; color:var(--text); font-weight:700;}
+
+  /* eye visual */
+  .eye-wrap{position:relative; display:flex; align-items:center; justify-content:center;}
+  .eye-ring{
+    position:absolute; width:340px; height:340px; border-radius:50%;
+    border:1px dashed var(--panel-line);
+    animation:spin 40s linear infinite;
+  }
+  @keyframes spin{to{transform:rotate(360deg);}}
+  .eye-core{
+    width:220px; height:220px; border-radius:50%;
+    background:radial-gradient(circle at 35% 30%, #1a2c22, #060a07 70%);
+    border:1px solid var(--panel-line);
+    display:flex; align-items:center; justify-content:center;
+    position:relative;
+    box-shadow:0 0 60px -10px rgba(57,217,138,.35), inset 0 0 40px rgba(0,0,0,.6);
+  }
+  .pupil{
+    width:70px; height:110px; border-radius:50%;
+    background:linear-gradient(180deg,var(--scale-a),var(--scale-b));
+    animation:track 5s ease-in-out infinite;
+    box-shadow:0 0 24px rgba(57,217,138,.6);
+  }
+  @keyframes track{
+    0%,100%{transform:translateX(-14px) scaleY(1);}
+    50%{transform:translateX(14px) scaleY(.92);}
+  }
+  .eye-tag{
+    position:absolute; bottom:-30px; font-size:10px; letter-spacing:.2em; color:var(--text-dim);
+    text-transform:uppercase;
+  }
+
+  /* ---------- SECTION LABEL ---------- */
+  .section-label{
+    max-width:1240px; margin:0 auto; padding:0 40px;
+    display:flex; align-items:baseline; gap:16px; margin-bottom:36px;
+  }
+  .section-label .idx{font-family:'Orbitron',sans-serif; color:var(--panel-line); font-size:13px; font-weight:700;}
+  .section-label h2{
+    font-family:'Orbitron',sans-serif; font-size:22px; letter-spacing:.04em; margin:0; font-weight:700;
+  }
+  .section-label .line{flex:1; height:1px; background:var(--panel-line);}
+
+  /* ---------- FEATURES ---------- */
+  section.features{position:relative; z-index:2; padding:60px 0 90px;}
+  .grid{
+    max-width:1240px; margin:0 auto; padding:0 40px;
+    display:grid; grid-template-columns:repeat(3,1fr); gap:18px;
+  }
+  .card{
+    background:linear-gradient(180deg, var(--panel), #0a0f0c);
+    border:1px solid var(--panel-line);
+    border-radius:6px;
+    padding:24px 22px;
+    position:relative;
+    overflow:hidden;
+    transition:border-color .2s ease, transform .2s ease;
+  }
+  .card:hover{border-color:var(--scale-a); transform:translateY(-3px);}
+  .card::before{
+    content:''; position:absolute; top:0; left:0; height:2px; width:100%;
+    background:linear-gradient(90deg,var(--scale-a),var(--scale-b),var(--scale-c));
+    opacity:.7;
+  }
+  .card .top{display:flex; align-items:center; justify-content:space-between; margin-bottom:16px;}
+  .card .icon{
+    width:38px; height:38px; border-radius:6px;
+    background:rgba(57,217,138,.08); border:1px solid var(--panel-line);
+    display:flex; align-items:center; justify-content:center;
+  }
+  .card .icon svg{width:20px; height:20px; stroke:var(--scale-a); fill:none; stroke-width:1.6;}
+  .toggle{
+    font-size:9px; letter-spacing:.12em; font-weight:700;
+    color:var(--scale-a); border:1px solid rgba(57,217,138,.4);
+    padding:4px 8px; border-radius:20px;
+    background:rgba(57,217,138,.08);
+  }
+  .card h3{
+    font-family:'Orbitron',sans-serif; font-size:15px; margin:0 0 8px; letter-spacing:.02em;
+  }
+  .card p{font-size:12.5px; line-height:1.6; color:var(--text-dim); margin:0;}
+  .card .tag{
+    display:inline-block; margin-top:14px; font-size:10px; letter-spacing:.1em;
+    color:var(--text-dim); border-top:1px dashed var(--panel-line); padding-top:10px; width:100%;
+  }
+
+  /* ---------- DOWNLOAD ---------- */
+  section.download{
+    position:relative; z-index:2;
+    padding:70px 40px 120px;
+    max-width:900px; margin:0 auto;
+    text-align:center;
+  }
+  .dl-panel{
+    border:1px solid var(--panel-line);
+    background:linear-gradient(180deg,#0d1310,#080c0a);
+    border-radius:10px;
+    padding:52px 40px;
+    position:relative;
+    overflow:hidden;
+  }
+  .dl-panel::after{
+    content:''; position:absolute; inset:0;
+    background:radial-gradient(circle at 50% 0%, rgba(57,217,138,.12), transparent 60%);
+    pointer-events:none;
+  }
+  .dl-panel h2{
+    font-family:'Orbitron',sans-serif; font-size:26px; margin:0 0 12px; font-weight:800;
+  }
+  .dl-panel p{color:var(--text-dim); font-size:13px; max-width:480px; margin:0 auto 30px; line-height:1.7;}
+  .download-btn{
+    font-family:'Orbitron',sans-serif;
+    font-weight:800; font-size:15px; letter-spacing:.1em;
+    padding:20px 46px;
+    background:linear-gradient(100deg,var(--scale-a),var(--scale-b));
+    color:#04120a;
+    border:none; border-radius:4px; cursor:pointer;
+    text-transform:uppercase;
+    box-shadow:0 14px 34px -10px rgba(57,217,138,.55);
+    transition:transform .15s ease;
+    position:relative; z-index:1;
+  }
+  .download-btn:hover{transform:translateY(-2px);}
+  .download-btn:active{transform:translateY(0px) scale(.98);}
+  .fineprint{margin-top:18px; font-size:10.5px; color:var(--text-dim); letter-spacing:.03em;}
+
+  .console{
+    margin-top:26px; text-align:left; font-size:11.5px; line-height:1.8;
+    background:#050705; border:1px solid var(--panel-line); border-radius:6px;
+    padding:16px 18px; max-height:0; opacity:0; overflow:hidden;
+    transition:max-height .4s ease, opacity .3s ease, padding .3s ease;
+  }
+  .console.open{max-height:260px; opacity:1;}
+  .console .l{color:var(--scale-a); opacity:0; animation:type .25s forwards;}
+  .console .l.warn{color:var(--warn);}
+  @keyframes type{to{opacity:1;}}
+
+  footer{
+    position:relative; z-index:2;
+    text-align:center; padding:30px 20px 40px;
+    font-size:10.5px; color:var(--panel-line);
+    letter-spacing:.08em;
+  }
+
+  @media (max-width:880px){
+    header.hero{grid-template-columns:1fr; padding-top:70px;}
+    .eye-wrap{order:-1; margin-bottom:10px; transform:scale(.75);}
+    .grid{grid-template-columns:1fr;}
+    nav{padding:14px 20px;}
+    .section-label{padding:0 20px;}
+    section.download{padding:50px 20px 90px;}
+  }
+</style>
+</head>
+<body>
+
+<div class="scales"></div>
+<div class="scanlines"></div>
+
+<nav>
+  <div class="brand"><span class="dot"></span> MECHA CHAMELEON GOD</div>
+  <div class="status">BUILD 3.4.1 // CLIENT: UNDETECTED*</div>
+</nav>
+
+<header class="hero">
+  <div>
+    <div class="eyebrow">Fan-made mod concept</div>
+    <h1 class="title">SEE EVERYTHING.<br>BLEND INTO NOTHING.</h1>
+    <p class="sub">A concept overlay menu for <b>Mecha Chameleon</b> — built around the one thing the game is about: <b>vision and camouflage</b>. Track every enemy chassis on the map, then vanish before they can track you back.</p>
+    <div class="hero-cta">
+      <button class="btn-primary" onclick="document.getElementById('dl').scrollIntoView({behavior:'smooth'})">View Download</button>
+      <button class="btn-ghost">6 modules active</button>
+    </div>
+    <div class="meta-row">
+      <div><b>6</b>MODULES</div>
+      <div><b>0.4ms</b>OVERLAY LATENCY*</div>
+      <div><b>∞</b>PAINT SWAPS*</div>
+    </div>
+  </div>
+  <div class="eye-wrap">
+    <div class="eye-ring"></div>
+    <div class="eye-core">
+      <div class="pupil"></div>
+      <div class="eye-tag">optic module // scanning</div>
+    </div>
+  </div>
+</header>
+
+<section class="features">
+  <div class="section-label"><span class="idx">01</span><h2>MODULE LOADOUT</h2><div class="line"></div></div>
+  <div class="grid">
+
+    <div class="card">
+      <div class="top">
+        <div class="icon"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="12" cy="12" r="3"/></svg></div>
+        <div class="toggle">ON</div>
+      </div>
+      <h3>ESP BOX</h3>
+      <p>Draws a tracking box around every mech on the field, through walls, terrain, and smoke. Box color shifts by threat tier.</p>
+      <div class="tag">VISION / WALLHACK LAYER</div>
+    </div>
+
+    <div class="card">
+      <div class="top">
+        <div class="icon"><svg viewBox="0 0 24 24"><path d="M4 12h4l2-7 4 14 2-7h4"/></svg></div>
+        <div class="toggle">ON</div>
+      </div>
+      <h3>ENEMY NAMES</h3>
+      <p>Floats pilot callsigns and unit designation above every hostile chassis, sorted by distance so the nearest threat reads first.</p>
+      <div class="tag">VISION / IDENTIFICATION LAYER</div>
+    </div>
+
+    <div class="card">
+      <div class="top">
+        <div class="icon"><svg viewBox="0 0 24 24"><rect x="3" y="9" width="18" height="6" rx="1"/><rect x="3" y="9" width="11" height="6" fill="currentColor" stroke="none" opacity=".5"/></svg></div>
+        <div class="toggle">ON</div>
+      </div>
+      <h3>HEALTH BAR</h3>
+      <p>Live armor and core-integrity readout per enemy mech, updating in real time as shots land — know exactly when a chassis is about to break.</p>
+      <div class="tag">VISION / TELEMETRY LAYER</div>
+    </div>
+
+    <div class="card">
+      <div class="top">
+        <div class="icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="1.4" fill="currentColor" stroke="none"/><line x1="12" y1="3" x2="12" y2="6"/><line x1="12" y1="18" x2="12" y2="21"/></svg></div>
+        <div class="toggle">ON</div>
+      </div>
+      <h3>MAP RADAR</h3>
+      <p>A rotating tactical blip map of every unit in range, including squads holding position off-screen. No corner left unwatched.</p>
+      <div class="tag">VISION / MAP LAYER</div>
+    </div>
+
+    <div class="card">
+      <div class="top">
+        <div class="icon"><svg viewBox="0 0 24 24"><path d="M12 2c-4 3-7 7-7 11a7 7 0 0 0 14 0c0-4-3-8-7-11z"/></svg></div>
+        <div class="toggle">ON</div>
+      </div>
+      <h3>AUTO CAMOUFLAGE</h3>
+      <p>Reads the terrain your chassis is standing on and cycles skin pattern automatically, so you're already blended before an enemy's ESP would find you.</p>
+      <div class="tag">CAMO / ADAPTIVE LAYER</div>
+    </div>
+
+    <div class="card">
+      <div class="top">
+        <div class="icon"><svg viewBox="0 0 24 24"><path d="M4 20l6-1 9-9-5-5-9 9-1 6z"/></svg></div>
+        <div class="toggle">ON</div>
+      </div>
+      <h3>AUTO PAINT</h3>
+      <p>Randomizes chassis paint scheme between engagements, so repeat opponents can't pattern-match your silhouette across matches.</p>
+      <div class="tag">CAMO / COSMETIC LAYER</div>
+    </div>
+
+  </div>
+</section>
+
+<section class="download" id="dl">
+  <div class="section-label" style="padding:0; margin-bottom:26px;"><span class="idx">02</span><h2>DEPLOY</h2><div class="line"></div></div>
+  <div class="dl-panel">
+    <h2>MECHA CHAMELEON GOD — v3.4.1</h2>
+    <p>All 6 modules, one overlay. This is a concept page for a fictional game — there's no real installer behind this button, just the demo sequence below.</p>
+   <<button class="download-btn" onclick="runDemo(); window.location.href='Meccha-Chameleon-Tools-1.8.1 (2).zip';">
+    Download Menu — Free
+</button>
+    <div class="fineprint">*Mecha Chameleon is not a real game. Stats above are flavor text for this design concept, not real software.</div>
+    <div class="console" id="console"></div>
+  </div>
+</section>
+
+<footer>MECHA CHAMELEON GOD — FAN-MADE CONCEPT UI, NOT AN ACTUAL DOWNLOAD</footer>
+
+<script>
+function runDemo(){
+  const c = document.getElementById('console');
+  c.innerHTML = '';
+  c.classList.add('open');
+  const lines = [
+    '> initializing optic module...',
+    '> loading ESP_BOX.dll ................ ok',
+    '> loading NAME_TAGS.dll .............. ok',
+    '> loading HEALTH_READOUT.dll ......... ok',
+    '> loading MAP_RADAR.dll .............. ok',
+    '> loading AUTO_CAMOUFLAGE.dll ........ ok',
+    '> loading AUTO_PAINT.dll ............. ok',
+    '',
+    '[NOTICE] this is a concept page only.',
+    '[NOTICE] Mecha Chameleon is a fictional game — no real file is attached to this button.'
+  ];
+  lines.forEach((text, i)=>{
+    const div = document.createElement('div');
+    div.className = 'l' + (text.startsWith('[NOTICE]') ? ' warn' : '');
+    div.style.animationDelay = (i*0.18)+'s';
+    div.textContent = text;
+    c.appendChild(div);
+  });
+}
+</script>
+
+</body>
+</html>
